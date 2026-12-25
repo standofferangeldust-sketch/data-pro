@@ -322,3 +322,15 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   .compact-footer__row { flex-direction: column; gap: 12px; text-align: center; }
   .compact-footer__brand, .compact-footer__nav, .compact-footer__contacts { justify-content: center; }
 }
+/* Скрытие полосы прокрутки с сохранением скролла */
+html {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE и старый Edge */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none; /* Chrome, Яндекс Браузер, новый Edge, Safari */
+  width: 0;
+  height: 0;
+}
