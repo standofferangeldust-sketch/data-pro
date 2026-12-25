@@ -6,11 +6,11 @@ const CONTACT_EMAIL = "your-email@yandex.ru";
 
 /* ===== Страницы и услуги ===== */
 const PAGES = [
-  { file: "index.html", title: "Главная" },
-  { file: "excel.html", title: "Excel и Таблицы" },
-  { file: "marketplaces.html", title: "Ozon и WB" },
-  { file: "audio.html", title: "Транскрибация" },
-  { file: "portfolio.html", title: "Кейсы и FAQ" },
+  { file: "index.html", title: "Главная", short: "Главная" },
+  { file: "excel.html", title: "Excel и Таблицы", short: "Таблицы" },
+  { file: "marketplaces.html", title: "Ozon и WB", short: "Маркетплейсы" },
+  { file: "audio.html", title: "Транскрибация", short: "Аудио" },
+  { file: "portfolio.html", title: "Кейсы и FAQ", short: "Кейсы" },
 ];
 
 // Цены и дневной объём меняйте здесь (и в тарифных таблицах на страницах)
@@ -45,9 +45,9 @@ const CHANNELS = [
 function contacts(modifier = "") {
   const items = CHANNELS.map((c) => {
     const external = c.key === "mail" ? "" : ' target="_blank" rel="noopener"';
-    return `<a class="contact contact--${c.key}" href="${c.url()}"${external} data-channel="${c.key}" data-tip="${c.name}" aria-label="${c.name}">${c.icon}</a>`;
+    return `<a class="social-icon-btn social-icon-btn--${c.key}" href="${c.url()}"${external} data-channel="${c.key}" data-tip="${c.name}" aria-label="${c.name}">${c.icon}</a>`;
   }).join("");
-  return `<div class="contacts ${modifier}">${items}</div>`;
+  return `<div class="social-row ${modifier}">${items}</div>`;
 }
 
 /* ===== Логотип и фавикон ===== */
@@ -128,32 +128,27 @@ function renderHeader() {
         <nav class="nav" id="nav" aria-label="Основное меню">
           ${links}
           <span class="status"><i></i><span>Принимаю заказы</span></span>
-          ${contacts("contacts--header")}
+          ${contacts("social-row--header")}
         </nav>
       </div>
     </header>`;
 }
 
 function renderFooter() {
-  const links = PAGES.map((page) => `<li><a href="${page.file}">${page.title}</a></li>`).join("");
+  const links = PAGES.map((page) => `<a href="${page.file}">${page.short}</a>`).join("");
 
   mount("site-footer", "append").innerHTML = `
-    <footer class="footer">
-      <div class="container">
-        <div class="footer__grid">
-          <div>
-            ${logo("logo-footer")}
-            <p class="muted">Таблицы, карточки товаров и расшифровка записей.</p>
-            <p class="money">Работаю официально по НПД (чек ФНС)</p>
-          </div>
-          <div><h3>Разделы</h3><ul>${links}</ul></div>
-          <div>
-            <h3>Связаться</h3>
-            ${contacts()}
-            <button class="btn btn--small" type="button" data-copy-email>Скопировать E-mail</button>
-          </div>
+    <footer class="compact-footer">
+      <div class="container compact-footer__row">
+        <div class="compact-footer__brand">
+          ${logo("logo-footer")}
+          <span>© ${new Date().getFullYear()} ${BRAND_NAME} • Официально по НПД (чек ФНС)</span>
         </div>
-        <p class="footer__bottom">© ${new Date().getFullYear()} ${BRAND_NAME}. Информация на сайте не является публичной офертой.</p>
+        <nav class="compact-footer__nav" aria-label="Разделы сайта">${links}</nav>
+        <div class="compact-footer__contacts">
+          ${contacts()}
+          <button class="copy-badge" type="button" data-copy-email>Скопировать E-mail</button>
+        </div>
       </div>
     </footer>`;
 }
@@ -280,7 +275,7 @@ function initCalculator(root) {
       <span data-term></span>
       <span class="muted">Срок считается с получения всех файлов. Точные цену и срок подтверждаю в чате.</span>
       <strong>Отправить расчёт в один клик:</strong>
-      ${contacts("contacts--large")}
+      ${contacts()}
       <span class="muted">Для ВКонтакте и MAX расчёт скопируется: вставьте его в чат.</span>
     </div>`;
 
