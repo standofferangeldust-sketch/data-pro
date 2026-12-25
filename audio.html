@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ByteForge: расшифровка аудио и видео в текст</title>
+  <meta name="description" content="ByteForge: расшифровка интервью, подкастов, лекций, вебинаров, созвонов и видео с тайм-кодами и спикерами. От 500 ₽.">
+  <meta property="og:site_name" content="ByteForge">
+  <meta property="og:title" content="ByteForge: расшифровка аудио и видео">
+  <meta property="og:description" content="Дословно, с литературной правкой или с тайм-кодами.">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <style>
+    .bar { height: 8px; margin: 10px 0 20px; background: #232a3b; border-radius: 9px; overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #3B82F6, #10B981); transition: width .6s ease; }
+    .timecode { transition: background .3s, border-color .3s, color .3s; }
+    .timecode time { flex: none; }
+    @media (max-width: 480px) { .timecode { flex-direction: column; gap: 2px; } }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="container hero">
+      <span class="badge">Чек ФНС на каждую оплату</span>
+      <h1>Расшифровка аудио и видео в текст</h1>
+      <p>Интервью, подкасты, лекции, вебинары, видео для YouTube и рабочие созвоны превращаю в текст, по которому легко искать.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="https://t.me/YOUR_USERNAME" data-tg-link data-tg-text="Здравствуйте, ByteForge! Нужна расшифровка. Длительность: ... Формат: ... Срок: ...">Заказать расшифровку</a>
+        <a class="btn" href="#prices">Тарифы</a>
+      </div>
+    </section>
+
+    <section class="container section" aria-labelledby="sim-title">
+      <h2 id="sim-title">Симулятор: нажмите на тайм-код</h2>
+      <div class="player" id="player">
+        <div class="player__controls"><span id="now">00:00:00</span><span class="muted">/ 00:10:00</span></div>
+        <div class="bar" role="progressbar" aria-label="Время записи" aria-valuemin="0" aria-valuemax="600" aria-valuenow="0"><i></i></div>
+        <button class="timecode" type="button"><time>00:00:05</time><span><strong>Ведущий:</strong> Сегодня говорим о том, как небольшой магазин выходит на маркетплейс.</span></button>
+        <button class="timecode" type="button"><time>00:01:15</time><span><strong>Гость:</strong> Мы начали с десяти товаров, чтобы не замораживать деньги в запасах.</span></button>
+        <button class="timecode" type="button"><time>00:02:50</time><span><strong>Ведущий:</strong> Что было самым сложным в первый месяц?</span></button>
+        <button class="timecode" type="button"><time>00:04:40</time><span><strong>Гость:</strong> Карточки. Поставщик прислал характеристики в трёх разных форматах.</span></button>
+        <button class="timecode" type="button"><time>00:07:03</time><span><strong>Ведущий:</strong> И как вы с этим справились?</span></button>
+        <button class="timecode" type="button"><time>00:09:12</time><span><strong>Гость:</strong> Свели всё в одну таблицу и только потом начали загружать.</span></button>
+      </div>
+      <p class="note">Демонстрация на вымышленном диалоге, без звука.</p>
+    </section>
+
+    <section class="container section">
+      <h2>Три формата сдачи</h2>
+      <div class="bento">
+        <article class="card">
+          <h3>Дословный</h3>
+          <p class="raw">Ну, мы, э-э, начали с десяти, с десяти товаров, вот.</p>
+          <p class="muted">Всё как в записи. Для исследований и точных цитат.</p>
+        </article>
+        <article class="card">
+          <h3>Литературная правка</h3>
+          <p class="raw">Мы начали с десяти товаров.</p>
+          <p class="muted">Без слов-паразитов и повторов, смысл сохранён. Для статей и конспектов.</p>
+        </article>
+        <article class="card">
+          <h3>Тайм-коды и спикеры</h3>
+          <p class="raw">[00:01:15] Гость: Мы начали с десяти товаров.</p>
+          <p class="muted">Видно, кто и когда говорил. Для монтажа, подкастов и созвонов.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section" id="prices">
+      <h2>Тарифы</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Длительность</th><th scope="col">Стоимость</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">до 40 минут</th><td class="money">500 ₽</td></tr>
+            <tr><th scope="row">60 минут</th><td class="money">700 ₽</td></tr>
+            <tr><th scope="row">от 3 часов</th><td class="money">скидка 10%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Промежуточную длительность считаю пропорционально. Сложные записи обсуждаем до старта.</p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>
+    (() => {
+      const player = document.getElementById("player");
+      const lines = [...player.querySelectorAll(".timecode")];
+      const bar = player.querySelector(".bar");
+
+      function select(line) {
+        const time = line.querySelector("time").textContent;
+        const seconds = time.split(":").reduce((sum, part) => sum * 60 + Number(part), 0);
+        lines.forEach((item) => {
+          item.classList.toggle("is-active", item === line);
+          item.setAttribute("aria-pressed", String(item === line));
+        });
+        document.getElementById("now").textContent = time;
+        bar.setAttribute("aria-valuenow", seconds);
+        bar.firstElementChild.style.width = `${(seconds / 600) * 100}%`;
+      }
+
+      lines.forEach((line) => line.addEventListener("click", () => select(line)));
+      select(lines[0]);
+    })();
+  </script>
+</body>
+</html>
