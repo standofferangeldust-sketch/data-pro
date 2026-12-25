@@ -1,5 +1,8 @@
 const BRAND_NAME = "ByteForge";
-const TG_USERNAME = "YOUR_USERNAME"; // без символа @
+const TG_USERNAME = "YOUR_TG_USERNAME";
+const VK_USERNAME = "YOUR_VK_USERNAME";
+const MAX_LINK = "https://max.ru/YOUR_ID";
+const CONTACT_EMAIL = "your-email@yandex.ru";
 
 /* ===== Страницы и услуги ===== */
 const PAGES = [
@@ -22,6 +25,30 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const tgUrl = (text) =>
   `https://t.me/${TG_USERNAME}` + (text ? `?text=${encodeURIComponent(text)}` : "");
+
+/* ===== Контакты ===== */
+// Нейтральные значки. Официальные SVG из брендбуков сервисов можно вставить в icon
+const svg = (body) =>
+  `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+
+const mailUrl = (text) =>
+  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Заказ ${BRAND_NAME}`)}` +
+  (text ? `&body=${encodeURIComponent(text.replace(/\n/g, "\r\n"))}` : "");
+
+const CHANNELS = [
+  { key: "tg", name: "Telegram", url: (text) => tgUrl(text), icon: svg('<path d="M21 4 3 11l6 2.5L11.5 20l3-4.5L19 19zM9 13.5 21 4"/>') },
+  { key: "vk", name: "ВКонтакте", url: () => `https://vk.me/${VK_USERNAME}`, copy: true, icon: svg('<text x="12" y="16.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="currentColor" stroke="none">VK</text>') },
+  { key: "max", name: "MAX", url: () => MAX_LINK, copy: true, icon: svg('<rect x="3" y="4" width="18" height="14" rx="4"/><path d="M8 18v3l4-3M8 14V8l4 4 4-4v6"/>') },
+  { key: "mail", name: "E-mail", url: (text) => mailUrl(text), icon: svg('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>') },
+];
+
+function contacts(modifier = "") {
+  const items = CHANNELS.map((c) => {
+    const external = c.key === "mail" ? "" : ' target="_blank" rel="noopener"';
+    return `<a class="contact contact--${c.key}" href="${c.url()}"${external} data-channel="${c.key}" data-tip="${c.name}" aria-label="${c.name}">${c.icon}</a>`;
+  }).join("");
+  return `<div class="contacts ${modifier}">${items}</div>`;
+}
 
 /* ===== Логотип и фавикон ===== */
 function mark(id) {
@@ -101,7 +128,7 @@ function renderHeader() {
         <nav class="nav" id="nav" aria-label="Основное меню">
           ${links}
           <span class="status"><i></i><span>Принимаю заказы</span></span>
-          <a class="btn btn--primary" data-tg-link data-tg-text="Здравствуйте! Пишу с сайта ${BRAND_NAME}.">Telegram</a>
+          ${contacts("contacts--header")}
         </nav>
       </div>
     </header>`;
@@ -122,10 +149,8 @@ function renderFooter() {
           <div><h3>Разделы</h3><ul>${links}</ul></div>
           <div>
             <h3>Связаться</h3>
-            <ul>
-              <li><a data-tg-link>Telegram: <span data-tg-nick></span></a></li>
-              <li><button class="btn" type="button" data-copy-tg>Скопировать ник Telegram</button></li>
-            </ul>
+            ${contacts()}
+            <button class="btn btn--small" type="button" data-copy-email>Скопировать E-mail</button>
           </div>
         </div>
         <p class="footer__bottom">© ${new Date().getFullYear()} ${BRAND_NAME}. Информация на сайте не является публичной офертой.</p>
@@ -157,15 +182,24 @@ function initBurger() {
 
 /* ===== Telegram и Toast ===== */
 let toastTimer;
-function showToast(message) {
+function showToast(message, duration = 2500) {
   const toast = $(".toast");
   toast.textContent = message;
   toast.classList.add("is-visible");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2500);
+  toastTimer = setTimeout(() => toast.classList.remove("is-visible"), duration);
 }
 
-function initTelegram() {
+async function copyText(text, success, failure, duration) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(success, duration);
+  } catch {
+    showToast(failure, duration);
+  }
+}
+
+function initContacts() {
   // Контейнер уведомления создаём заранее, чтобы его объявляли скринридеры
   const toast = document.createElement("div");
   toast.className = "toast";
@@ -179,13 +213,17 @@ function initTelegram() {
   });
   $$("[data-tg-nick]").forEach((el) => (el.textContent = `@${TG_USERNAME}`));
 
-  document.addEventListener("click", async (e) => {
-    if (!e.target.closest("[data-copy-tg]")) return;
-    try {
-      await navigator.clipboard.writeText(`@${TG_USERNAME}`);
-      showToast(`Ник @${TG_USERNAME} скопирован`);
-    } catch {
-      showToast(`Не удалось скопировать. Ник: @${TG_USERNAME}`);
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-copy-tg]")) {
+      copyText(`@${TG_USERNAME}`, `Ник @${TG_USERNAME} скопирован`, `Не удалось скопировать. Ник: @${TG_USERNAME}`);
+    }
+    if (e.target.closest("[data-copy-email]")) {
+      copyText(CONTACT_EMAIL, "E-mail скопирован", `Не удалось скопировать. E-mail: ${CONTACT_EMAIL}`);
+    }
+    // ВК и MAX: ссылка откроется сама, а расчёт кладём в буфер
+    const link = e.target.closest("[data-message]");
+    if (link && CHANNELS.find((c) => c.key === link.dataset.channel).copy) {
+      copyText(link.dataset.message, "Расчёт скопирован — вставьте в открывшийся чат!", "Не удалось скопировать расчёт. Напишите услугу и объём вручную.", 6000);
     }
   });
 }
@@ -241,7 +279,9 @@ function initCalculator(root) {
       <output class="calc__price" aria-live="polite"></output>
       <span data-term></span>
       <span class="muted">Срок считается с получения всех файлов. Точные цену и срок подтверждаю в чате.</span>
-      <a class="btn btn--primary" target="_blank" rel="noopener" data-order>Отправить расчёт в Telegram</a>
+      <strong>Отправить расчёт в один клик:</strong>
+      ${contacts("contacts--large")}
+      <span class="muted">Для ВКонтакте и MAX расчёт скопируется: вставьте его в чат.</span>
     </div>`;
 
   const service = $('[name="service"]', root);
@@ -272,11 +312,14 @@ function initCalculator(root) {
     $("[data-volume]", root).textContent = volume;
     $("output", root).textContent = money;
     $("[data-term]", root).textContent = `Срок: ${term}`;
-    $("[data-order]", root).href = tgUrl(
+    const message =
       `Здравствуйте! Заказ с сайта ${BRAND_NAME}.\n` +
       `Услуга: ${s.title}\n${volume}\n` +
-      `Срочно: ${urgent.checked ? "да" : "нет"}\nСрок: ${term}\nРасчёт на сайте: ${money}`
-    );
+      `Срочно: ${urgent.checked ? "да" : "нет"}\nСрок: ${term}\nРасчёт на сайте: ${money}`;
+    $$("[data-channel]", root).forEach((link) => {
+      link.href = CHANNELS.find((c) => c.key === link.dataset.channel).url(message);
+      link.dataset.message = message;
+    });
   }
 
   function selectService() {
@@ -317,7 +360,7 @@ function init() {
   renderHeader();
   renderFooter();
   initBurger();
-  initTelegram();
+  initContacts();
   $$("[data-calculator]").forEach(initCalculator);
   $$("[data-accordion]").forEach(initAccordion);
   initSpotlight();
