@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ByteForge: карточки Ozon и Wildberries с SEO</title>
+  <meta name="description" content="ByteForge: характеристики, SEO-описания и фото для карточек Ozon и Wildberries, чтобы товар находили через поиск и фильтры.">
+  <meta property="og:site_name" content="ByteForge">
+  <meta property="og:title" content="ByteForge: карточки Ozon и Wildberries">
+  <meta property="og:description" content="Бесплатный тест на 1 карточку до оплаты.">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="container hero">
+      <span class="badge">Бесплатный тест: 1 карточка</span>
+      <h1>Карточки, которые поднимаются в поиске и фильтрах</h1>
+      <p>Заполняю характеристики и пишу SEO-описания для Ozon и Wildberries, чтобы у товара было больше шансов попасть к покупателю. Позиция зависит также от цены, отзывов и доставки.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="https://t.me/YOUR_USERNAME" data-tg-link data-tg-text="Здравствуйте, ByteForge! Нужно оформить карточки. Площадка: ... Категория: ... Количество: ...">Заказать карточки</a>
+        <a class="btn" href="#checker">Проверить текст</a>
+      </div>
+    </section>
+
+    <section class="container section" id="checker" aria-labelledby="checker-title">
+      <h2 id="checker-title">Детектор стоп-слов Ozon / WB</h2>
+      <div class="card card--full checker">
+        <label class="field" for="text">Текст описания</label>
+        <textarea class="input" id="text">Лучший хит сезона! Топ продаж, скидка и акция. Термокружка, аналог дорогих брендов, лидер распродажи. Ложка бесплатно!</textarea>
+        <button class="btn btn--primary" type="button" id="check">Проверить текст</button>
+        <p class="checker__status" id="status" role="status"></p>
+        <div class="checker__output" id="result" hidden></div>
+        <p class="muted">Проверка по короткому списку из девяти слов и их форм. Она не заменяет модерацию и правила площадки для вашей категории.</p>
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2>До и после</h2>
+      <div class="compare">
+        <div>
+          <h3>До</h3>
+          <p><strong>ХИТ! Лучшая термокружка, скидка!!!</strong></p>
+          <p class="muted">термокружка кружка термос купить кружку топ акция успей заказать</p>
+        </div>
+        <div>
+          <h3>После</h3>
+          <p><strong>Термокружка из нержавеющей стали, 450 мл, чёрная</strong></p>
+          <p class="muted">Термокружка объёмом 450 мл для дороги и офиса. Крышка с клапаном помогает не расплескать напиток.</p>
+          <ul class="muted">
+            <li>Материал: нержавеющая сталь</li>
+            <li>Объём: 450 мл</li>
+            <li>Цвет: чёрный</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Пример учебный.</p>
+    </section>
+
+    <section class="container section" id="prices">
+      <h2>Тарифы</h2>
+      <div class="bento">
+        <article class="card service">
+          <h3>Старт</h3>
+          <p class="muted">5 карточек</p>
+          <p class="money service__price">500 ₽</p>
+          <a class="btn" href="https://t.me/YOUR_USERNAME" data-tg-link data-tg-text="Здравствуйте, ByteForge! Выбираю тариф «Старт» (5 карточек, 500 ₽). Площадка: ...">Выбрать «Старт»</a>
+        </article>
+        <article class="card service">
+          <h3>Партия</h3>
+          <p class="muted">20 карточек</p>
+          <p class="money service__price">1 800 ₽</p>
+          <a class="btn btn--primary" href="https://t.me/YOUR_USERNAME" data-tg-link data-tg-text="Здравствуйте, ByteForge! Выбираю тариф «Партия» (20 карточек, 1 800 ₽). Площадка: ...">Выбрать «Партию»</a>
+        </article>
+        <article class="card service">
+          <h3>Сопровождение магазина</h3>
+          <p class="muted">Ежемесячно</p>
+          <p class="money service__price">по договорённости</p>
+          <a class="btn" href="https://t.me/YOUR_USERNAME" data-tg-link data-tg-text="Здравствуйте, ByteForge! Интересует сопровождение магазина. Площадка: ... Количество товаров: ...">Обсудить условия</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>
+    (() => {
+      // Основы слов с окончаниями; \p{L} не даёт ловить «топор» или «хитин»
+      const forms = [
+        "лучш(?:ий|ая|ее|ие|его|ей|ему|им|ими|их|ую)",
+        "хит(?:ы|а|ом|ов|овый|овая|овое|овые)?",
+        "скид(?:ка|ки|ке|ку|кой|ок|ками|кам|ках)",
+        "акци(?:я|и|ю|ей|й|ям|ями|ях)", "акционн\\p{L}*",
+        "аналог(?:а|у|ом|е|и|ов|ами)?",
+        "бесплатн\\p{L}*",
+        "лидер(?:а|у|ом|е|ы|ов)?",
+        "топ(?:а|у|ом|е|ы|ов|овый|овая|овое|овые)?",
+        "распродаж\\p{L}*",
+      ];
+      const stop = new RegExp(`(?<!\\p{L})(?:${forms.join("|")})(?!\\p{L})`, "giu");
+
+      const text = document.getElementById("text");
+      const result = document.getElementById("result");
+      const status = document.getElementById("status");
+
+      document.getElementById("check").addEventListener("click", () => {
+        const value = text.value;
+        const matches = [...value.matchAll(stop)];
+        let last = 0;
+
+        result.textContent = "";
+        matches.forEach((match) => {
+          const mark = document.createElement("mark");
+          mark.className = "stopword";
+          mark.textContent = match[0];
+          result.append(value.slice(last, match.index), mark);
+          last = match.index + match[0].length;
+        });
+        result.append(value.slice(last));
+        result.hidden = !value.trim();
+
+        const ok = value.trim() && !matches.length;
+        status.className = `checker__status ${ok ? "is-ok" : "is-bad"}`;
+        status.textContent = !value.trim()
+          ? "Вставьте текст для проверки."
+          : ok
+            ? "Стоп-слов из списка не найдено."
+            : `Риск отклонения на модерации. Найдено нарушений: ${matches.length}.`;
+      });
+
+      text.addEventListener("input", () => {
+        result.hidden = true;
+        status.textContent = "";
+      });
+    })();
+  </script>
+</body>
+</html>
