@@ -290,3 +290,24 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   .marquee__track { width: auto; flex-wrap: wrap; row-gap: 8px; }
   .reveal { opacity: 1; translate: 0 0; }
 }
+
+/* ===== 18. Кнопки-иконки контактов ===== */
+.contacts { display: flex; flex-wrap: wrap; gap: 8px; }
+.contact { --brand: #2aabee; --size: 42px; position: relative; display: grid; place-items: center; width: var(--size); height: var(--size); color: var(--text); background: rgba(20, 25, 38, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; transition: background var(--ease), border-color var(--ease), transform var(--ease); }
+.contact--vk { --brand: #0077ff; }
+.contact--max { --brand: #6d5ef8; }
+.contact--mail { --brand: #10b981; }
+.contact:hover, .contact:focus-visible { text-decoration: none; border-color: var(--brand); background: color-mix(in srgb, var(--brand) 22%, transparent); transform: translateY(-2px); }
+.contact::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 50%; z-index: 5; translate: -50% 4px; padding: 3px 9px; font-size: 0.75rem; white-space: nowrap; background: #111827; border: 1px solid var(--border); border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity var(--ease), translate var(--ease); }
+.contact:hover::after, .contact:focus-visible::after { opacity: 1; translate: -50% 0; }
+.contacts--header { flex-wrap: nowrap; gap: 6px; margin-left: 10px; }
+.contacts--header .contact::after { top: calc(100% + 8px); bottom: auto; }
+.contacts--large { gap: 10px; }
+.contacts--large .contact { --size: 48px; }
+.btn--small { min-height: 34px; margin-top: 12px; padding: 4px 12px; font-size: 0.85rem; }
+@media (min-width: 961px) and (max-width: 1180px) {
+  .nav__link { padding-inline: 7px; font-size: 0.85rem; }
+  .contacts--header { gap: 4px; margin-left: 4px; }
+  .contacts--header .contact { --size: 34px; }
+}
+@media (max-width: 960px) { .contacts--header { margin: 4px 0 0; justify-content: center; } }
