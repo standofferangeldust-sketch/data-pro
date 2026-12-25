@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ByteForge: таблицы, карточки Ozon/WB и расшифровка аудио</title>
+  <meta name="description" content="ByteForge: порядок в таблицах, карточках Ozon и Wildberries и расшифровка аудио. Бесплатный тест до оплаты, работа по НПД с чеком ФНС.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="ByteForge">
+  <meta property="og:title" content="ByteForge: таблицы, карточки Ozon/WB и расшифровка аудио">
+  <meta property="og:description" content="Бесплатный тест: 5 строк или 1 карточка до оплаты. Чек ФНС по НПД.">
+  <meta name="theme-color" content="#07090E">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <style>
+    .split { display: grid; gap: 40px; align-items: center; }
+    .split > * { min-width: 0; }
+    .split h1 { font-size: clamp(2rem, 3.8vw, 3.25rem); }
+    .accent { background: linear-gradient(90deg, #3B82F6, #8B5CF6, #10B981); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    @media (min-width: 961px) { .split { grid-template-columns: 1.1fr 1fr; } }
+    .log p { position: relative; margin: 0; white-space: pre-wrap; }
+    .log p::before { content: attr(data-line); visibility: hidden; }
+    .log p span { position: absolute; inset: 0; }
+    .log p:last-child { color: #6ee7b7; }
+    .marquee__track > * { margin-right: 24px; }
+    .ba-after table { min-width: 0; font-size: 0.8rem; }
+    .ba-after th, .ba-after td { padding: 8px 6px; }
+    .ba-slider { min-height: 300px; user-select: none; }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="container hero split">
+      <div>
+        <span class="badge">Официально по НПД • Закрывающие чеки ФНС</span>
+        <h1>Превращаю хаос в таблицах, карточках Ozon/WB и аудио в <span class="accent">идеальный порядок</span></h1>
+        <p>Бесплатный тест до оплаты: 5 строк или 1 карточка. Сначала оцените результат, потом решайте.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#calc">Рассчитать стоимость</a>
+          <a class="btn" href="https://t.me/YOUR_USERNAME" data-tg-link data-tg-text="Здравствуйте! Пишу с сайта ByteForge. Хочу обсудить задачу: ...">Написать в Telegram</a>
+        </div>
+      </div>
+      <div class="terminal" role="group" aria-label="Демонстрация обработки файла">
+        <div class="terminal__bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>&nbsp; ByteForge Engine Console · демо</div>
+        <div class="terminal__body log" id="console">
+          <p data-line="[00:00.1] Входной файл: raw_supplier_price.pdf (480 SKU)"><span>[00:00.1] Входной файл: raw_supplier_price.pdf (480 SKU)</span></p>
+          <p data-line="[00:00.4] Удаление дублей и нормализация цен... OK"><span>[00:00.4] Удаление дублей и нормализация цен... OK</span></p>
+          <p data-line="[00:00.6] Фильтр стоп-слов Ozon / WB... 0 нарушений"><span>[00:00.6] Фильтр стоп-слов Ozon / WB... 0 нарушений</span></p>
+          <p data-line="[00:00.8] Экспорт: ByteForge_Clean_Catalog.xlsx (Готово)"><span>[00:00.8] Экспорт: ByteForge_Clean_Catalog.xlsx (Готово)</span></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee">
+      <div class="marquee__track" id="marquee">
+        <span>BYTEFORGE ENGINE •</span><span>EXCEL &amp; VBA •</span><span>GOOGLE SHEETS •</span><span>OZON SELLER •</span><span>WILDBERRIES •</span><span>WHISPER AI ТРАНСКРИБАЦИЯ •</span><span>CSV / JSON •</span><span>ЧЕК ФНС ПО НПД •</span>
+      </div>
+    </div>
+
+    <section class="container section" aria-labelledby="services-title">
+      <h2 id="services-title">Услуги</h2>
+      <div class="bento">
+        <article class="card service">
+          <h3>Таблицы Excel / Google Таблицы</h3>
+          <ul class="checklist">
+            <li>Перенос из PDF, фото и сайтов</li>
+            <li>Удаление дублей и единые форматы</li>
+            <li>Формулы ВПР и СУММЕСЛИ</li>
+          </ul>
+          <p class="money service__price">от 500 ₽</p>
+          <a class="btn" href="excel.html">Подробнее и примеры →</a>
+        </article>
+        <article class="card service">
+          <h3>Карточки Ozon и Wildberries</h3>
+          <ul class="checklist">
+            <li>Подбор категории и характеристики</li>
+            <li>Читаемые SEO-описания</li>
+            <li>Загрузка фото по артикулам</li>
+          </ul>
+          <p class="money service__price">от 500 ₽</p>
+          <a class="btn" href="marketplaces.html">Подробнее и примеры →</a>
+        </article>
+        <article class="card service">
+          <h3>Расшифровка аудио и видео</h3>
+          <ul class="checklist">
+            <li>Дословно или с литературной правкой</li>
+            <li>Тайм-коды и спикеры</li>
+            <li>Интервью, лекции, созвоны</li>
+          </ul>
+          <p class="money service__price">от 500 ₽</p>
+          <a class="btn" href="audio.html">Подробнее и примеры →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section" aria-labelledby="ba-title">
+      <h2 id="ba-title">До и после: потяните ползунок</h2>
+      <div class="ba-slider" id="ba">
+        <div class="ba-after">
+          <table>
+            <thead><tr><th scope="col">Артикул</th><th scope="col">Товар</th><th scope="col">Цена, ₽</th></tr></thead>
+            <tbody>
+              <tr><td>BF-001</td><td>Болт М8×40</td><td>45,00</td></tr>
+              <tr><td>BF-002</td><td>Гайка М8</td><td>12,00</td></tr>
+              <tr><td>BF-003</td><td>Шайба М8</td><td>4,50</td></tr>
+              <tr><td>BF-004</td><td>Анкер 10×100</td><td>68,00</td></tr>
+              <tr><td>BF-005</td><td>Дюбель 6×40</td><td>3,20</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ba-before">
+          <p class="raw">bf001;;БОЛТ м8х40 45р.
+Гайка  М8 — 12,00руб / арт BF 002
+шайба м8|4.5|BF-003
+BF-004 анкер10*100 ...... 68 Р
+дюбель 6х40,,,3,2 (bf005)
+БОЛТ М8x40   45.00  BF-001</p>
+        </div>
+        <div class="ba-handle"></div>
+        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Граница сравнения «До / После»">
+      </div>
+      <p class="note">Слева сырой прайс, справа результат. Данные учебные.</p>
+    </section>
+
+    <section class="container section" id="calc" aria-labelledby="calc-title">
+      <h2 id="calc-title">Рассчитать стоимость</h2>
+      <div data-calculator="">
+        <p class="muted">Калькулятору нужен JavaScript. Напишите объём задачи в <a href="https://t.me/YOUR_USERNAME">Telegram</a>.</p>
+      </div>
+    </section>
+
+    <section class="container section" aria-labelledby="steps-title">
+      <h2 id="steps-title">4 шага работы без рисков</h2>
+      <ol class="steps">
+        <li><h3>Задача</h3><p class="muted">Присылаете файлы и пример желаемого результата.</p></li>
+        <li><h3>Бесплатный тест</h3><p class="muted">Делаю 5 строк или 1 карточку, вы проверяете качество.</p></li>
+        <li><h3>Договорённость</h3><p class="muted">Фиксируем в чате цену, срок и порядок оплаты, после чего выполняю заказ.</p></li>
+        <li><h3>Сдача и чек</h3><p class="muted">Получаете результат, а на оплату формирую чек ФНС.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>
+    (() => {
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Бегущая строка: 4 копии, чтобы хватило на широкий экран и шов был незаметен
+      const track = document.getElementById("marquee");
+      const tags = [...track.children];
+      for (let i = 0; i < 3; i++) {
+        tags.forEach((tag) => {
+          const copy = tag.cloneNode(true);
+          copy.setAttribute("aria-hidden", "true");
+          track.append(copy);
+        });
+      }
+
+      // Шторка «До / После»
+      const slider = document.getElementById("ba");
+      const range = slider.querySelector(".ba-range");
+      const move = () => slider.style.setProperty("--pos", `${range.value}%`);
+      range.addEventListener("input", move);
+      move();
+
+      // Консоль: печатает лог по кругу
+      if (still) return;
+      const lines = [...document.querySelectorAll("#console p")];
+      const cursor = document.createElement("i");
+      cursor.className = "cursor";
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+      (async () => {
+        for (;;) {
+          lines.forEach((line) => (line.firstElementChild.textContent = ""));
+          for (const line of lines) {
+            const output = line.firstElementChild;
+            const text = document.createTextNode("");
+            output.append(text, cursor);
+            for (const char of line.dataset.line) {
+              text.data += char;
+              await wait(24);
+            }
+            await wait(350);
+          }
+          await wait(2800);
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
