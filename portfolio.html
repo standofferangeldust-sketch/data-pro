@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ByteForge: примеры задач, вопросы и условия работы</title>
+  <meta name="description" content="ByteForge: примеры задач по таблицам, карточкам Ozon и Wildberries и расшифровке, ответы на вопросы и условия работы по НПД.">
+  <meta property="og:site_name" content="ByteForge">
+  <meta property="og:title" content="ByteForge: примеры задач и условия работы">
+  <meta property="og:description" content="Что было, что сделано и в какой срок.">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <style>
+    @keyframes show { from { opacity: 0; transform: translateY(10px); } }
+    [data-type]:not([hidden]), .faq__answer:not([hidden]) { animation: show .35s ease; }
+    [data-type] dt { margin-top: 12px; font-size: .8rem; color: #949db2; }
+    .filters { flex-wrap: wrap; }
+    @media (prefers-reduced-motion: reduce) { [data-type], .faq__answer { animation: none !important; } }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="container hero">
+      <h1>Примеры задач и условия работы</h1>
+      <p>Типовые задачи с цифрами и ориентировочными сроками. Это иллюстрации, а не отчёты о заказах конкретных клиентов.</p>
+    </section>
+
+    <section class="container section" aria-labelledby="cases-title">
+      <h2 id="cases-title">Примеры: было, сделано, срок</h2>
+      <div class="tabs__list filters" role="group" aria-label="Фильтр примеров">
+        <button class="tab" type="button" data-filter="all" aria-selected="true">Все работы</button>
+        <button class="tab" type="button" data-filter="excel" aria-selected="false">Excel / Таблицы</button>
+        <button class="tab" type="button" data-filter="market" aria-selected="false">Ozon / Wildberries</button>
+        <button class="tab" type="button" data-filter="audio" aria-selected="false">Транскрибация</button>
+      </div>
+      <div class="bento">
+        <article class="card card--half" data-type="excel">
+          <h3>Прайс поставщика из PDF</h3>
+          <dl><dt>Было</dt><dd>480 позиций, склеенные столбцы и дубли</dd><dt>Сделано</dt><dd>Перенос в Excel, единые артикулы и цены</dd><dt>Срок</dt><dd class="money">1 рабочий день</dd></dl>
+        </article>
+        <article class="card card--half" data-type="excel">
+          <h3>База клиентов</h3>
+          <dl><dt>Было</dt><dd>2 400 строк с разными форматами телефонов</dd><dt>Сделано</dt><dd>Нормализация номеров, удаление дублей</dd><dt>Срок</dt><dd class="money">2 рабочих дня</dd></dl>
+        </article>
+        <article class="card card--half" data-type="market">
+          <h3>Карточки посуды</h3>
+          <dl><dt>Было</dt><dd>20 товаров без части характеристик</dd><dt>Сделано</dt><dd>Характеристики, названия и описания</dd><dt>Срок</dt><dd class="money">2 рабочих дня</dd></dl>
+        </article>
+        <article class="card card--half" data-type="market">
+          <h3>Фото по артикулам</h3>
+          <dl><dt>Было</dt><dd>60 фотографий с названиями из камеры на 12 товаров</dd><dt>Сделано</dt><dd>Переименование по артикулам и загрузка</dd><dt>Срок</dt><dd class="money">1 рабочий день</dd></dl>
+        </article>
+        <article class="card card--half" data-type="audio">
+          <h3>Интервью для статьи</h3>
+          <dl><dt>Было</dt><dd>55 минут записи, два спикера</dd><dt>Сделано</dt><dd>Расшифровка с литературной правкой</dd><dt>Срок</dt><dd class="money">1 рабочий день</dd></dl>
+        </article>
+        <article class="card card--half" data-type="audio">
+          <h3>Записи вебинаров</h3>
+          <dl><dt>Было</dt><dd>3 часа 20 минут видео</dd><dt>Сделано</dt><dd>Текст с тайм-кодами и спикерами</dd><dt>Срок</dt><dd class="money">2 рабочих дня</dd></dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section" id="faq">
+      <h2>Частые вопросы</h2>
+      <div class="faq" data-accordion>
+        <div class="faq__item">
+          <h3><button class="faq__btn" type="button" id="q1" aria-controls="a1">Как проходит оплата и будет ли чек ФНС?</button></h3>
+          <div class="faq__answer" id="a1" role="region" aria-labelledby="q1">Порядок оплаты согласуем в чате до начала. Работаю по НПД: после получения денег формирую чек в «Мой налог» и отправляю ссылку. Для ИП и компаний нужен ваш ИНН.</div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__btn" type="button" id="q2" aria-controls="a2">Есть ли бесплатный тестовый фрагмент?</button></h3>
+          <div class="faq__answer" id="a2" role="region" aria-labelledby="q2">Да: 5 строк таблицы или 1 карточка товара. Объём тестового фрагмента расшифровки обсудим в чате.</div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__btn" type="button" id="q3" aria-controls="a3">Что с конфиденциальностью файлов?</button></h3>
+          <div class="faq__answer" id="a3" role="region" aria-labelledby="q3">Использую файлы только для вашего заказа, не публикую и удаляю по просьбе. Без вашего согласия не передаю третьим лицам, в том числе онлайн-сервисам распознавания.</div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__btn" type="button" id="q4" aria-controls="a4">Какие сроки?</button></h3>
+          <div class="faq__answer" id="a4" role="region" aria-labelledby="q4">В день делаю примерно до 1 500 строк, 15 карточек или 120 минут записи. Точный срок называю после просмотра файлов.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" id="terms">
+      <h2>Обсудим вашу задачу</h2>
+      <div class="bento">
+        <div class="card card--wide">
+          <h3>Напишите в Telegram</h3>
+          <p class="muted">Пришлите пример файла и желаемый результат, а я отвечу с ценой и сроком.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="https://t.me/YOUR_USERNAME" data-tg-link data-tg-text="Здравствуйте, ByteForge! Хочу обсудить задачу: ...">Написать в Telegram</a>
+            <button class="btn" type="button" data-copy-tg>Скопировать ник</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Реквизиты</h3>
+          <p>Фамилия Имя Отчество<br>ИНН 000000000000<br>Плательщик НПД</p>
+          <p><a href="https://npd.nalog.ru/check-status/" target="_blank" rel="noopener">Проверить статус на сайте ФНС</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>
+    (() => {
+      const buttons = [...document.querySelectorAll("[data-filter]")];
+      const cards = [...document.querySelectorAll("[data-type]")];
+      const select = (active) => buttons.forEach((b) => {
+        b.setAttribute("aria-selected", String(b === active)); // для стиля
+        b.setAttribute("aria-pressed", String(b === active)); // для скринридеров
+      });
+
+      buttons.forEach((button) => button.addEventListener("click", () => {
+        select(button);
+        const filter = button.dataset.filter;
+        cards.forEach((card) => (card.hidden = filter !== "all" && card.dataset.type !== filter));
+      }));
+      select(buttons[0]);
+    })();
+  </script>
+</body>
+</html>
