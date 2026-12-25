@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ByteForge: чистка данных в Excel и Google Таблицах</title>
+  <meta name="description" content="ByteForge: перенос и чистка данных, удаление дублей, нормализация телефонов и артикулов в Excel и Google Таблицах. От 500 ₽.">
+  <meta property="og:site_name" content="ByteForge">
+  <meta property="og:title" content="ByteForge: чистка данных в Excel и Google Таблицах">
+  <meta property="og:description" content="Бесплатный тест на 5 строк до оплаты.">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="container hero">
+      <span class="badge">Бесплатный тест: 5 строк</span>
+      <h1>Excel и Google Таблицы без ручной рутины</h1>
+      <p>Переношу данные с сайтов, из PDF, фото и сканов, убираю дубли и привожу всё к единому формату.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="https://t.me/YOUR_USERNAME" data-tg-link data-tg-text="Здравствуйте, ByteForge! Нужна работа с таблицей. Задача: ... Объём строк: ... Срок: ...">Быстрый заказ по таблицам</a>
+        <a class="btn" href="#prices">Тарифы</a>
+      </div>
+    </section>
+
+    <section class="container section" aria-labelledby="lab-title">
+      <h2 id="lab-title">Живая лаборатория чистки данных</h2>
+      <div class="tabs__list" role="tablist" aria-label="Пример задачи">
+        <button class="tab" type="button" role="tab" id="t-phones" data-case="phones" aria-controls="lab" aria-selected="true">Кривые телефоны</button>
+        <button class="tab" type="button" role="tab" id="t-skus" data-case="skus" aria-controls="lab" aria-selected="false">Каша в артикулах</button>
+        <button class="tab" type="button" role="tab" id="t-dups" data-case="dups" aria-controls="lab" aria-selected="false">Дубли и пробелы</button>
+      </div>
+      <div class="tab__panel" id="lab" role="tabpanel" aria-labelledby="t-phones">
+        <h3>Исходник</h3>
+        <p class="raw" id="lab-raw">Выберите пример (нужен JavaScript).</p>
+        <h3>Формула</h3>
+        <code class="formula" id="lab-formula"></code>
+        <p class="note" id="lab-note"></p>
+        <h3>Результат</h3>
+        <div class="table-wrap">
+          <table class="table--compact">
+            <thead><tr id="lab-head"></tr></thead>
+            <tbody id="lab-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="note">Данные вымышленные. Формулы для русской версии Excel.</p>
+    </section>
+
+    <section class="container section" id="prices">
+      <h2>Тарифы</h2>
+      <div class="bento">
+        <article class="card service">
+          <h3>Базовый</h3>
+          <p class="muted">До 150 строк</p>
+          <p class="money service__price">500 ₽</p>
+          <a class="btn" href="https://t.me/YOUR_USERNAME" data-tg-link data-tg-text="Здравствуйте, ByteForge! Выбираю тариф «Базовый» (до 150 строк, 500 ₽). Задача: ...">Выбрать «Базовый»</a>
+        </article>
+        <article class="card service">
+          <h3>Стандарт</h3>
+          <p class="muted">До 500 строк</p>
+          <p class="money service__price">1 400 ₽</p>
+          <a class="btn btn--primary" href="https://t.me/YOUR_USERNAME" data-tg-link data-tg-text="Здравствуйте, ByteForge! Выбираю тариф «Стандарт» (до 500 строк, 1 400 ₽). Задача: ...">Выбрать «Стандарт»</a>
+        </article>
+        <article class="card service">
+          <h3>Бизнес</h3>
+          <p class="muted">От 1 000 строк</p>
+          <p class="money service__price">индивидуально</p>
+          <a class="btn" href="https://t.me/YOUR_USERNAME" data-tg-link data-tg-text="Здравствуйте, ByteForge! Интересует тариф «Бизнес» (от 1 000 строк). Объём: ... Задача: ...">Обсудить «Бизнес»</a>
+        </article>
+      </div>
+      <p class="note">От 501 до 999 строк считаю по объёму, ориентир 2,8 ₽ за строку.</p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>
+    (() => {
+      const CASES = {
+        phones: {
+          raw: "8 (900) 000-00-01\n+7900 000 00 02\n9000000003",
+          formula: '=ТЕКСТ(--("7"&ПРАВСИМВ(ПОДСТАВИТЬ(ПОДСТАВИТЬ(ПОДСТАВИТЬ(ПОДСТАВИТЬ(ПОДСТАВИТЬ(A2;" ";"");"-";"");"(";"");")";"");"+";"");10));"+0 000 000-00-00")',
+          note: "Убираем разделители, берём последние 10 цифр и добавляем код 7. Подходит для российских номеров.",
+          head: ["№", "Телефон"],
+          rows: [["1", "+7 900 000-00-01"], ["2", "+7 900 000-00-02"], ["3", "+7 900 000-00-03"]],
+        },
+        skus: {
+          raw: "bf 001\nBF_002\nарт.BF003\n  Bf-004  ",
+          formula: '="BF-"&ПРАВСИМВ(СЖПРОБЕЛЫ(A2);3)',
+          note: "Работает, когда префикс общий, а номер всегда из трёх цифр в конце.",
+          head: ["№", "Артикул"],
+          rows: [["1", "BF-001"], ["2", "BF-002"], ["3", "BF-003"], ["4", "BF-004"]],
+        },
+        dups: {
+          raw: "  Иванов   Иван\nИВАНОВ ИВАН \nпетрова  анна\nПетрова Анна",
+          formula: "B2: =ПРОПНАЧ(СЖПРОБЕЛЫ(A2))   (протянуть до B5)\nC2: =УНИК(B2:B5)",
+          note: "УНИК есть в Excel 365 и Excel 2021, в Google Таблицах это UNIQUE.",
+          head: ["№", "Клиент"],
+          rows: [["1", "Иванов Иван"], ["2", "Петрова Анна"]],
+        },
+      };
+
+      const tabs = [...document.querySelectorAll("[data-case]")];
+      const byId = (id) => document.getElementById(id);
+      const row = (cells, tag) => cells.map((text) => `<${tag}>${text}</${tag}>`).join("");
+
+      function show(tab) {
+        const data = CASES[tab.dataset.case];
+        tabs.forEach((t) => {
+          t.setAttribute("aria-selected", String(t === tab));
+          t.tabIndex = t === tab ? 0 : -1;
+        });
+        byId("lab").setAttribute("aria-labelledby", tab.id);
+        byId("lab-raw").textContent = data.raw;
+        byId("lab-formula").textContent = data.formula;
+        byId("lab-note").textContent = data.note;
+        byId("lab-head").innerHTML = row(data.head, "th");
+        byId("lab-body").innerHTML = data.rows.map((cells) => `<tr>${row(cells, "td")}</tr>`).join("");
+      }
+
+      tabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => show(tab));
+        tab.addEventListener("keydown", (e) => {
+          const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+          if (!step) return;
+          const next = tabs[(i + step + tabs.length) % tabs.length];
+          show(next);
+          next.focus();
+        });
+      });
+      show(tabs[0]);
+    })();
+  </script>
+</body>
+</html>
