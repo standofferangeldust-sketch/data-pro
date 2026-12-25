@@ -1,9 +1,7 @@
-"use strict";
-
-/* ===== Настройки: меняйте здесь ===== */
+const BRAND_NAME = "ByteForge";
 const TG_USERNAME = "YOUR_USERNAME"; // без символа @
-const SITE_NAME = "Data<span>Desk</span>";
 
+/* ===== Страницы и услуги ===== */
 const PAGES = [
   { file: "index.html", title: "Главная" },
   { file: "excel.html", title: "Excel и Таблицы" },
@@ -12,7 +10,7 @@ const PAGES = [
   { file: "portfolio.html", title: "Кейсы и FAQ" },
 ];
 
-// Цены, объёмы и скорость примерные: замените на свои
+// Цены и дневной объём меняйте здесь (и в тарифных таблицах на страницах)
 const SERVICES = {
   excel: { title: "Данные в Excel / Google Таблицы", unit: "строк", price: 2.8, min: 500, from: 100, to: 10000, step: 100, def: 500, perDay: 1500 },
   marketplaces: { title: "Карточки Ozon / Wildberries", unit: "карточек", price: 100, bulk: { from: 20, price: 90 }, min: 500, from: 1, to: 100, step: 1, def: 10, perDay: 15 },
@@ -20,84 +18,125 @@ const SERVICES = {
 };
 const URGENT_RATE = 1.3;
 
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const tgUrl = (text) =>
   `https://t.me/${TG_USERNAME}` + (text ? `?text=${encodeURIComponent(text)}` : "");
 
-/* ===== Текущая страница ===== */
-function currentPage() {
-  // GitHub Pages открывает и /excel.html, и /excel
-  const last = location.pathname.split("/").pop();
-  const name = last && last.endsWith(".html") ? last : `${last}.html`;
-  return PAGES.some((p) => p.file === name) ? name : "index.html";
+/* ===== Логотип и фавикон ===== */
+function mark(id) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B82F6"/><stop offset="1" stop-color="#10B981"/>
+    </linearGradient></defs>
+    <rect width="64" height="64" rx="15" fill="#0D111A"/>
+    <path d="M20 13h15a9.5 9.5 0 0 1 0 19H20zM20 32h18a9.5 9.5 0 0 1 0 19H20z" fill="none" stroke="url(#${id})" stroke-width="6" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+function injectFavicon() {
+  $$('link[rel~="icon"]').forEach((link) => link.remove());
+  const link = document.createElement("link");
+  link.rel = "icon";
+  link.type = "image/svg+xml";
+  link.href = `data:image/svg+xml,${encodeURIComponent(mark("fav"))}`;
+  document.head.append(link);
+}
+
+function logo(id) {
+  const [, first, rest] = BRAND_NAME.match(/^(.[a-zа-я]*)(.*)$/);
+  return `<a class="logo" href="index.html" aria-label="${BRAND_NAME}, на главную">${mark(id)}<b>${first}<span>${rest}</span></b></a>`;
+}
+
+/* ===== Стили элементов, которые создаёт скрипт ===== */
+function injectStyles() {
+  const style = document.createElement("style");
+  style.textContent = `
+    .logo { display: inline-flex; align-items: center; gap: 10px; }
+    .logo:hover { text-decoration: none; }
+    .logo b span { background: linear-gradient(90deg, #3B82F6, #10B981); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .status { display: inline-flex; align-items: center; gap: 8px; margin-left: 10px; font-size: 0.82rem; color: #6ee7b7; white-space: nowrap; }
+    .status i { width: 8px; height: 8px; border-radius: 50%; background: #10B981; animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,.6); } 70%, 100% { box-shadow: 0 0 0 9px rgba(16,185,129,0); } }
+    .toast { left: auto; right: 16px; transform: translateY(12px); }
+    .toast.is-visible { transform: none; }
+    @media (min-width: 961px) and (max-width: 1180px) { .status span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+    @media (max-width: 960px) { .status { margin: 0; padding: 12px 16px; } }
+    @media (prefers-reduced-motion: reduce) { .status i { animation: none; } }
+  `;
+  document.head.append(style);
 }
 
 /* ===== Шапка и футер ===== */
-function mount(id, position) {
-  let el = document.getElementById(id);
-  if (!el) {
-    el = document.createElement("div");
-    el.id = id;
-    document.body[position](el);
-  }
-  return el;
+function currentPage() {
+  // GitHub Pages открывает и /excel.html, и /excel
+  const last = location.pathname.split("/").pop();
+  const name = last.endsWith(".html") ? last : `${last}.html`;
+  return PAGES.some((page) => page.file === name) ? name : "index.html";
 }
 
-function navLinks(className) {
-  const active = currentPage();
-  return PAGES.map((p) => {
-    const current = p.file === active ? ' aria-current="page"' : "";
-    return `<a class="${className}" href="${p.file}"${current}>${p.title}</a>`;
-  }).join("");
+function mount(id, position) {
+  let element = document.getElementById(id);
+  if (!element) {
+    element = document.createElement("div");
+    element.id = id;
+    document.body[position](element);
+  }
+  return element;
 }
 
 function renderHeader() {
+  const active = currentPage();
+  const links = PAGES.map((page) =>
+    `<a class="nav__link" href="${page.file}"${page.file === active ? ' aria-current="page"' : ""}>${page.title}</a>`
+  ).join("");
+
   const root = mount("site-header", "prepend");
-  // display: contents, чтобы position: sticky работал относительно body
-  root.style.display = "contents";
+  root.style.display = "contents"; // иначе не сработает position: sticky
   root.innerHTML = `
     <header class="header">
       <div class="container header__inner">
-        <a class="logo" href="index.html">${SITE_NAME}</a>
+        ${logo("logo-header")}
         <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span></button>
         <nav class="nav" id="nav" aria-label="Основное меню">
-          ${navLinks("nav__link")}
-          <a class="btn btn--primary" data-tg-link>Написать в Telegram</a>
+          ${links}
+          <span class="status"><i></i><span>Принимаю заказы</span></span>
+          <a class="btn btn--primary" data-tg-link data-tg-text="Здравствуйте! Пишу с сайта ${BRAND_NAME}.">Telegram</a>
         </nav>
       </div>
     </header>`;
 }
 
 function renderFooter() {
-  const services = Object.entries(SERVICES)
-    .map(([key, s]) => `<li><a href="${key}.html">${s.title}</a></li>`)
-    .join("");
+  const links = PAGES.map((page) => `<li><a href="${page.file}">${page.title}</a></li>`).join("");
 
   mount("site-footer", "append").innerHTML = `
     <footer class="footer">
       <div class="container">
         <div class="footer__grid">
           <div>
-            <p class="logo">${SITE_NAME}</p>
-            <p class="muted">Таблицы, карточки товаров и расшифровки. Самозанятый (НПД), чек из ФНС на каждую оплату.</p>
+            ${logo("logo-footer")}
+            <p class="muted">Таблицы, карточки товаров и расшифровка записей.</p>
+            <p class="money">Работаю официально по НПД (чек ФНС)</p>
           </div>
-          <div><h3>Услуги</h3><ul>${services}</ul></div>
+          <div><h3>Разделы</h3><ul>${links}</ul></div>
           <div>
             <h3>Связаться</h3>
             <ul>
               <li><a data-tg-link>Telegram: <span data-tg-nick></span></a></li>
-              <li><button class="btn" type="button" data-copy-tg>Скопировать ник</button></li>
+              <li><button class="btn" type="button" data-copy-tg>Скопировать ник Telegram</button></li>
             </ul>
           </div>
         </div>
-        <p class="footer__bottom">© ${new Date().getFullYear()} ${SITE_NAME}. Информация на сайте не является публичной офертой.</p>
+        <p class="footer__bottom">© ${new Date().getFullYear()} ${BRAND_NAME}. Информация на сайте не является публичной офертой.</p>
       </div>
     </footer>`;
 }
 
 /* ===== Мобильное меню ===== */
 function initBurger() {
-  const burger = document.querySelector(".burger");
-  const nav = document.getElementById("nav");
+  const burger = $(".burger");
+  const nav = $("#nav");
   const toggle = (open) => {
     nav.classList.toggle("is-open", open);
     burger.setAttribute("aria-expanded", String(open));
@@ -116,30 +155,71 @@ function initBurger() {
   matchMedia("(min-width: 961px)").addEventListener("change", () => toggle(false));
 }
 
-/* ===== Копирование и уведомления ===== */
+/* ===== Telegram и Toast ===== */
 let toastTimer;
 function showToast(message) {
-  let toast = document.querySelector(".toast");
-  if (!toast) {
-    toast = document.createElement("div");
-    toast.className = "toast";
-    toast.setAttribute("role", "status");
-    document.body.append(toast);
-  }
+  const toast = $(".toast");
   toast.textContent = message;
   toast.classList.add("is-visible");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2500);
 }
 
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    showToast(`Скопировано: ${text}`);
-  } catch {
-    // Например, при открытии файла без HTTPS
-    showToast(`Не удалось скопировать. Ник: ${text}`);
+function initTelegram() {
+  // Контейнер уведомления создаём заранее, чтобы его объявляли скринридеры
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.setAttribute("role", "status");
+  document.body.append(toast);
+
+  $$("a[data-tg-link]").forEach((link) => {
+    link.href = tgUrl(link.dataset.tgText);
+    link.target = "_blank";
+    link.rel = "noopener";
+  });
+  $$("[data-tg-nick]").forEach((el) => (el.textContent = `@${TG_USERNAME}`));
+
+  document.addEventListener("click", async (e) => {
+    if (!e.target.closest("[data-copy-tg]")) return;
+    try {
+      await navigator.clipboard.writeText(`@${TG_USERNAME}`);
+      showToast(`Ник @${TG_USERNAME} скопирован`);
+    } catch {
+      showToast(`Не удалось скопировать. Ник: @${TG_USERNAME}`);
+    }
+  });
+}
+
+/* ===== Spotlight и появление при скролле ===== */
+function initSpotlight() {
+  document.addEventListener("mousemove", (e) => {
+    const card = e.target.closest(".card");
+    if (!card) return;
+    const box = card.getBoundingClientRect();
+    card.style.setProperty("--mouse-x", `${e.clientX - box.left}px`);
+    card.style.setProperty("--mouse-y", `${e.clientY - box.top}px`);
+  }, { passive: true });
+}
+
+function initReveal() {
+  // Разделы ниже первого экрана получают эффект автоматически
+  $$("main .section").forEach((section) => {
+    if (section.getBoundingClientRect().top > innerHeight) section.classList.add("reveal");
+  });
+
+  const items = $$(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    items.forEach((el) => el.classList.add("active"));
+    return;
   }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("active");
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: "0px 0px -40px 0px" });
+  items.forEach((el) => observer.observe(el));
 }
 
 /* ===== Калькулятор: <div data-calculator="audio"></div> ===== */
@@ -164,23 +244,21 @@ function initCalculator(root) {
       <a class="btn btn--primary" target="_blank" rel="noopener" data-order>Отправить расчёт в Telegram</a>
     </div>`;
 
-  const find = (selector) => root.querySelector(selector);
-  const service = find('[name="service"]');
-  const qty = find('[name="qty"]');
-  const urgent = find('[name="urgent"]');
+  const service = $('[name="service"]', root);
+  const qty = $('[name="qty"]', root);
+  const urgent = $('[name="urgent"]', root);
 
   function update() {
     const s = SERVICES[service.value];
     const count = Number(qty.value);
     const days = Math.ceil(count / s.perDay);
 
-    // Срочность доступна, только если объём реально сделать за день
-    urgent.disabled = days > 1;
+    urgent.disabled = days > 1; // срочность только для объёма на один день
     if (urgent.disabled) urgent.checked = false;
-    find("[data-hint]").hidden = !urgent.disabled;
-    find("[data-hint]").textContent = `Сегодня успею не больше ${s.perDay} ${s.unit}.`;
+    const hint = $("[data-hint]", root);
+    hint.hidden = !urgent.disabled;
+    hint.textContent = `Сегодня успею не больше ${s.perDay} ${s.unit}.`;
 
-    // Оптовая цена; меньший объём не может стоить дороже оптового порога
     let base = count * s.price;
     if (s.bulk) {
       base = count >= s.bulk.from ? count * s.bulk.price : Math.min(base, s.bulk.from * s.bulk.price);
@@ -190,19 +268,20 @@ function initCalculator(root) {
     const term = urgent.checked ? "сегодня" : `до ${days} раб. дн.`;
     const volume = `Объём (${s.unit}): ${count.toLocaleString("ru-RU")}`;
 
-    find("[data-volume]").textContent = volume;
-    find("output").textContent = money;
-    find("[data-term]").textContent = `Срок: ${term}`;
-    find("[data-order]").href = tgUrl(
-      `Здравствуйте! Услуга: ${s.title}. ${volume}. ` +
-      `Срочно: ${urgent.checked ? "да" : "нет"}. Срок: ${term}. Расчёт на сайте: ${money}.`
+    qty.style.setProperty("--fill", `${((count - s.from) / (s.to - s.from)) * 100}%`);
+    $("[data-volume]", root).textContent = volume;
+    $("output", root).textContent = money;
+    $("[data-term]", root).textContent = `Срок: ${term}`;
+    $("[data-order]", root).href = tgUrl(
+      `Здравствуйте! Заказ с сайта ${BRAND_NAME}.\n` +
+      `Услуга: ${s.title}\n${volume}\n` +
+      `Срочно: ${urgent.checked ? "да" : "нет"}\nСрок: ${term}\nРасчёт на сайте: ${money}`
     );
   }
 
   function selectService() {
     const s = SERVICES[service.value];
-    // Границы задаём до значения, иначе браузер его обрежет
-    Object.assign(qty, { min: s.from, max: s.to, step: s.step });
+    Object.assign(qty, { min: s.from, max: s.to, step: s.step }); // границы до значения
     qty.value = s.def;
     update();
   }
@@ -216,14 +295,13 @@ function initCalculator(root) {
 
 /* ===== Аккордеон FAQ ===== */
 function initAccordion(root) {
-  const buttons = root.querySelectorAll(".faq__btn");
+  const buttons = $$(".faq__btn", root);
   const set = (button, open) => {
     button.setAttribute("aria-expanded", String(open));
     document.getElementById(button.getAttribute("aria-controls")).hidden = !open;
   };
-
   buttons.forEach((button) => {
-    set(button, false); // без JavaScript все ответы остаются открытыми
+    set(button, false);
     button.addEventListener("click", () => {
       const open = button.getAttribute("aria-expanded") !== "true";
       buttons.forEach((other) => set(other, false));
@@ -234,21 +312,16 @@ function initAccordion(root) {
 
 /* ===== Запуск ===== */
 function init() {
+  injectFavicon();
+  injectStyles();
   renderHeader();
   renderFooter();
   initBurger();
-  document.querySelectorAll("[data-accordion]").forEach(initAccordion);
-  document.querySelectorAll("[data-calculator]").forEach(initCalculator);
-
-  document.querySelectorAll("[data-tg-link]").forEach((a) => {
-    a.href = tgUrl(a.dataset.tgText); // data-tg-text: готовое сообщение
-    a.target = "_blank";
-    a.rel = "noopener";
-  });
-  document.querySelectorAll("[data-tg-nick]").forEach((el) => (el.textContent = `@${TG_USERNAME}`));
-  document.addEventListener("click", (e) => {
-    if (e.target.closest("[data-copy-tg]")) copyText(`@${TG_USERNAME}`);
-  });
+  initTelegram();
+  $$("[data-calculator]").forEach(initCalculator);
+  $$("[data-accordion]").forEach(initAccordion);
+  initSpotlight();
+  initReveal();
 }
 
 if (document.readyState === "loading") {
