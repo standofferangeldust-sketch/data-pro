@@ -243,11 +243,7 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 .faq__btn[aria-expanded="true"]::after { transform: rotate(45deg); }
 .faq__answer, .faq details > div { padding: 0 22px 20px; color: var(--muted); }
 
-/* ===== 15. Футер и уведомление ===== */
-.footer { margin-top: 40px; padding-block: 48px calc(24px + env(safe-area-inset-bottom)); background: var(--bg-secondary); border-top: 1px solid var(--border); }
-.footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
-.footer ul { list-style: none; padding: 0; display: grid; gap: 8px; }
-.footer__bottom { margin-top: 32px; font-size: 0.85rem; color: var(--muted); }
+/* ===== 15. Уведомление ===== */
 .toast { position: fixed; left: 50%; bottom: 24px; z-index: 200; width: max-content; max-width: calc(100% - 32px); padding: 12px 20px; background: #111827; border: 1px solid var(--accent-green); border-radius: var(--radius-sm); box-shadow: var(--shadow); opacity: 0; transform: translate(-50%, 12px); pointer-events: none; transition: opacity var(--ease), transform var(--ease); }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
@@ -276,7 +272,7 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 }
 @media (max-width: 640px) {
   .card, .card--half, .card--wide { grid-column: 1 / -1; }
-  .compare, .footer__grid { grid-template-columns: 1fr; }
+  .compare { grid-template-columns: 1fr; }
   .actions .btn { width: 100%; }
   .ba-before, .ba-after { padding: 16px; }
 }
@@ -291,23 +287,38 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
   .reveal { opacity: 1; translate: 0 0; }
 }
 
-/* ===== 18. Кнопки-иконки контактов ===== */
-.contacts { display: flex; flex-wrap: wrap; gap: 8px; }
-.contact { --brand: #2aabee; --size: 42px; position: relative; display: grid; place-items: center; width: var(--size); height: var(--size); color: var(--text); background: rgba(20, 25, 38, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; transition: background var(--ease), border-color var(--ease), transform var(--ease); }
-.contact--vk { --brand: #0077ff; }
-.contact--max { --brand: #6d5ef8; }
-.contact--mail { --brand: #10b981; }
-.contact:hover, .contact:focus-visible { text-decoration: none; border-color: var(--brand); background: color-mix(in srgb, var(--brand) 22%, transparent); transform: translateY(-2px); }
-.contact::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 50%; z-index: 5; translate: -50% 4px; padding: 3px 9px; font-size: 0.75rem; white-space: nowrap; background: #111827; border: 1px solid var(--border); border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity var(--ease), translate var(--ease); }
-.contact:hover::after, .contact:focus-visible::after { opacity: 1; translate: -50% 0; }
-.contacts--header { flex-wrap: nowrap; gap: 6px; margin-left: 10px; }
-.contacts--header .contact::after { top: calc(100% + 8px); bottom: auto; }
-.contacts--large { gap: 10px; }
-.contacts--large .contact { --size: 48px; }
-.btn--small { min-height: 34px; margin-top: 12px; padding: 4px 12px; font-size: 0.85rem; }
+/* ===== 18. Иконки связи ===== */
+.social-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.social-icon-btn { --brand: #2aabee; --size: 40px; position: relative; display: grid; place-items: center; flex: none; width: var(--size); height: var(--size); color: var(--text); background: rgba(20, 25, 38, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: background var(--ease), border-color var(--ease), transform var(--ease); }
+.social-icon-btn--vk { --brand: #0077ff; }
+.social-icon-btn--max { --brand: #6d5ef8; }
+.social-icon-btn--mail { --brand: #10b981; }
+.social-icon-btn:hover, .social-icon-btn:focus-visible { text-decoration: none; border-color: var(--brand); background: color-mix(in srgb, var(--brand) 22%, transparent); transform: translateY(-2px); }
+.social-icon-btn::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 50%; z-index: 5; translate: -50% 4px; padding: 3px 9px; font-size: 0.75rem; white-space: nowrap; background: #111827; border: 1px solid var(--border); border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity var(--ease), translate var(--ease); }
+.social-icon-btn:hover::after, .social-icon-btn:focus-visible::after { opacity: 1; translate: -50% 0; }
+.social-row--header { flex-wrap: nowrap; gap: 6px; margin-left: 10px; }
+.social-row--header .social-icon-btn::after { top: calc(100% + 8px); bottom: auto; }
 @media (min-width: 961px) and (max-width: 1180px) {
   .nav__link { padding-inline: 7px; font-size: 0.85rem; }
-  .contacts--header { gap: 4px; margin-left: 4px; }
-  .contacts--header .contact { --size: 34px; }
+  .social-row--header { gap: 4px; margin-left: 4px; }
+  .social-row--header .social-icon-btn { --size: 34px; }
 }
-@media (max-width: 960px) { .contacts--header { margin: 4px 0 0; justify-content: center; } }
+@media (max-width: 960px) { .social-row--header { margin: 4px 0 0; justify-content: center; } }
+
+/* ===== 19. Компактный подвал ===== */
+.compact-footer { margin-top: 24px; padding: 20px 0 calc(20px + env(safe-area-inset-bottom)); background: var(--bg-secondary); border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.compact-footer__row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.compact-footer__brand { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; font-size: 0.8rem; color: var(--muted); }
+.compact-footer__brand .logo { font-size: 1rem; }
+.compact-footer__brand .logo svg { width: 24px; height: 24px; }
+.compact-footer__nav { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.85rem; }
+.compact-footer__nav a { color: var(--muted); }
+.compact-footer__nav a:hover { color: var(--text); }
+.compact-footer__contacts { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.copy-badge { padding: 5px 10px; font: inherit; font-size: 0.75rem; color: var(--muted); background: transparent; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
+.copy-badge:hover { color: var(--text); border-color: var(--accent-green); }
+@media (max-width: 640px) {
+  .compact-footer { padding-block: 12px calc(12px + env(safe-area-inset-bottom)); }
+  .compact-footer__row { flex-direction: column; gap: 12px; text-align: center; }
+  .compact-footer__brand, .compact-footer__nav, .compact-footer__contacts { justify-content: center; }
+}
