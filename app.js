@@ -13,13 +13,25 @@ const PAGES = [
   { file: "portfolio.html", title: "Кейсы и FAQ", short: "Кейсы" },
 ];
 
-// Цены и дневной объём меняйте здесь (и в тарифных таблицах на страницах)
+// Тарифы: [верхняя граница объёма, ставка за единицу]. Меняйте вместе с таблицами на страницах
+const MIN_ORDER = 700;
 const SERVICES = {
-  excel: { title: "Данные в Excel / Google Таблицы", unit: "строк", price: 2.8, min: 500, from: 100, to: 10000, step: 100, def: 500, perDay: 1500 },
-  marketplaces: { title: "Карточки Ozon / Wildberries", unit: "карточек", price: 100, bulk: { from: 20, price: 90 }, min: 500, from: 1, to: 100, step: 1, def: 10, perDay: 15 },
-  audio: { title: "Расшифровка аудио и видео", unit: "минут записи", price: 700 / 60, bulk: { from: 180, price: 630 / 60 }, min: 500, from: 10, to: 600, step: 10, def: 60, perDay: 120 },
+  excel: { title: "Данные в Excel / Google Таблицы", unit: "строк", tiers: [[100, 0], [500, 5], [3000, 4.5], [10000, 4], [Infinity, 3]], from: 10, to: 20000, step: 10, def: 500, perDay: 1500 },
+  marketplaces: { title: "Карточки Ozon / Wildberries", unit: "карточек", tiers: [[5, 0], [10, 130], [50, 120], [200, 110], [Infinity, 95]], from: 5, to: 300, step: 1, def: 10, perDay: 15 },
+  audio: { title: "Расшифровка аудио и видео", unit: "минут записи", tiers: [[40, 0], [100, 17], [300, 15], [700, 14], [Infinity, 13]], from: 1, to: 1000, step: 1, def: 60, perDay: 120 },
 };
 const URGENT_RATE = 1.3;
+// false: строго по сетке. true: больший объём не бывает дешевле меньшего
+const NO_PRICE_DROPS = false;
+
+function priceFor(service, count) {
+  const index = service.tiers.findIndex(([upTo]) => count <= upTo);
+  let total = Math.max(count * service.tiers[index][1], MIN_ORDER);
+  if (NO_PRICE_DROPS) {
+    service.tiers.slice(0, index).forEach(([upTo, rate]) => (total = Math.max(total, upTo * rate)));
+  }
+  return { total, isFrom: index === service.tiers.length - 1 };
+}
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -294,12 +306,9 @@ function initCalculator(root) {
     hint.hidden = !urgent.disabled;
     hint.textContent = `Сегодня успею не больше ${s.perDay} ${s.unit}.`;
 
-    let base = count * s.price;
-    if (s.bulk) {
-      base = count >= s.bulk.from ? count * s.bulk.price : Math.min(base, s.bulk.from * s.bulk.price);
-    }
-    const total = Math.round(Math.max(base, s.min) * (urgent.checked ? URGENT_RATE : 1));
-    const money = `${total.toLocaleString("ru-RU")} ₽`;
+    const price = priceFor(s, count);
+    const total = Math.round(price.total * (urgent.checked ? URGENT_RATE : 1));
+    const money = `${price.isFrom ? "от " : ""}${total.toLocaleString("ru-RU")} ₽`;
     const term = urgent.checked ? "сегодня" : `до ${days} раб. дн.`;
     const volume = `Объём (${s.unit}): ${count.toLocaleString("ru-RU")}`;
 
