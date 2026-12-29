@@ -1,5 +1,5 @@
 const BRAND_NAME = "ByteForge";
-const TG_USERNAME = "YOUR_TG_USERNAME";
+const TG_USERNAME = "byteforgedata";
 const VK_USERNAME = "byteforge.data";
 const MAX_LINK = "https://max.ru/u/f9LHodD0cOLlF0GzXOOisOX6-LLFrUQWC8q8B1xYIGfZq8qxcqHbObueumQ";
 const CONTACT_EMAIL = "byteforgedata@gmail.com";
