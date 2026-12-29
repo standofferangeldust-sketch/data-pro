@@ -1,8 +1,8 @@
 const BRAND_NAME = "ByteForge";
 const TG_USERNAME = "YOUR_TG_USERNAME";
-const VK_USERNAME = "YOUR_VK_USERNAME";
-const MAX_LINK = "https://max.ru/YOUR_ID";
-const CONTACT_EMAIL = "your-email@yandex.ru";
+const VK_USERNAME = "byteforge.data";
+const MAX_LINK = "https://max.ru/u/f9LHodD0cOLlF0GzXOOisOX6-LLFrUQWC8q8B1xYIGfZq8qxcqHbObueumQ";
+const CONTACT_EMAIL = "byteforgedata@gmail.com";
 
 /* ===== Страницы и услуги ===== */
 const PAGES = [
